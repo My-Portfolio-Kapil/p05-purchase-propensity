@@ -1,0 +1,6 @@
+# Training, charts and tests
+-r requirements.txt
+shap==0.54.1
+matplotlib==3.11.2
+ucimlrepo==0.0.7
+pytest==9.2.0

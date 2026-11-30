@@ -1,0 +1,7 @@
+# App (Streamlit Community Cloud installs this file). Pinned: the models are pickled with these versions.
+streamlit==1.67.0
+lightgbm==4.7.0
+scikit-learn==1.9.1
+pandas==3.1.1
+numpy==2.5.5
+joblib==1.6.0
