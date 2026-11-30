@@ -1,0 +1,21 @@
+# ILLUSTRATIVE assumptions for the € simulation (P5-07). None of these were measured.
+# The dataset has no order values and no offer experiments; replace them with your shop's numbers.
+
+# Average order value in € and gross margin as a share of it (before any discount)
+avg_order_value = 80.0
+margin = 0.40
+
+# The discount offered, as a share of the order value
+discount = 0.10
+
+# Cost of showing one nudge (e.g. "only 2 left", a free-returns reminder), in € per session it is shown to.
+# Stands for tooling and for the visitors it annoys. A discount has no such cost: it only costs when redeemed.
+nudge_cost = 0.10
+
+# Uplift: how many percentage points an action adds to the purchase probability of an undecided visitor
+# (p = 0.5). It shrinks towards p = 0 and p = 1, as 4·p·(1-p): an offer can't move someone who was never
+# going to buy, or someone who was buying anyway.
+nudge_uplift = 0.02
+discount_uplift = 0.10
+# Break-even: a discount only ever beats doing nothing if
+#   4 × discount_uplift × (margin - discount) > discount,  here discount_uplift > 8.3 pp.

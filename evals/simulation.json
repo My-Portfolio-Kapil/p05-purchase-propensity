@@ -1,0 +1,245 @@
+{
+  "assumptions": {
+    "avg_order_value": 80.0,
+    "margin": 0.4,
+    "discount": 0.1,
+    "nudge_cost": 0.1,
+    "nudge_uplift": 0.02,
+    "discount_uplift": 0.1
+  },
+  "sessions": 2466,
+  "bands": [
+    [
+      "discount",
+      0.001,
+      0.069
+    ],
+    [
+      "nudge",
+      0.07,
+      0.9590000000000001
+    ],
+    [
+      "nothing",
+      0.96,
+      1.0
+    ]
+  ],
+  "default": {
+    "discount nobody": {
+      "profit": 12224.0,
+      "orders": 382.0,
+      "discounts_given_to_buyers_anyway": 0.0,
+      "shares": {
+        "nothing": 1.0,
+        "nudge": 0.0,
+        "discount": 0.0
+      },
+      "vs_nobody": 0.0
+    },
+    "discount everyone": {
+      "profit": 11898.054663265415,
+      "orders": 495.7522776360589,
+      "discounts_given_to_buyers_anyway": 382.0,
+      "shares": {
+        "nothing": 0.0,
+        "nudge": 0.0,
+        "discount": 1.0
+      },
+      "vs_nobody": -325.945336734585
+    },
+    "model policy": {
+      "profit": 12778.470457038868,
+      "orders": 412.2939046257614,
+      "discounts_given_to_buyers_anyway": 22.0,
+      "shares": {
+        "nothing": 0.0,
+        "nudge": 0.6630170316301703,
+        "discount": 0.33698296836982966
+      },
+      "vs_nobody": 554.4704570388676
+    }
+  },
+  "sensitivity": [
+    {
+      "assumption": "discount_uplift",
+      "value": 0.06,
+      "policy_vs_nobody_per_1000": 207.7,
+      "everyone_vs_nobody_per_1000": -575.0,
+      "policy_vs_everyone_per_1000": 782.7,
+      "discount_share": 0.0,
+      "nudge_share": 0.767639902676399
+    },
+    {
+      "assumption": "discount_uplift",
+      "value": 0.08,
+      "policy_vs_nobody_per_1000": 207.7,
+      "everyone_vs_nobody_per_1000": -353.6,
+      "policy_vs_everyone_per_1000": 561.2,
+      "discount_share": 0.0,
+      "nudge_share": 0.767639902676399
+    },
+    {
+      "assumption": "discount_uplift",
+      "value": 0.1,
+      "policy_vs_nobody_per_1000": 224.8,
+      "everyone_vs_nobody_per_1000": -132.2,
+      "policy_vs_everyone_per_1000": 357.0,
+      "discount_share": 0.33698296836982966,
+      "nudge_share": 0.6630170316301703
+    },
+    {
+      "assumption": "discount_uplift",
+      "value": 0.12,
+      "policy_vs_nobody_per_1000": 249.4,
+      "everyone_vs_nobody_per_1000": 89.2,
+      "policy_vs_everyone_per_1000": 160.2,
+      "discount_share": 0.6127331711273317,
+      "nudge_share": 0.3872668288726683
+    },
+    {
+      "assumption": "discount_uplift",
+      "value": 0.15,
+      "policy_vs_nobody_per_1000": 470.0,
+      "everyone_vs_nobody_per_1000": 421.4,
+      "policy_vs_everyone_per_1000": 48.6,
+      "discount_share": 0.9010543390105434,
+      "nudge_share": 0.0989456609894566
+    },
+    {
+      "assumption": "nudge_uplift",
+      "value": 0.0,
+      "policy_vs_nobody_per_1000": 15.6,
+      "everyone_vs_nobody_per_1000": -132.2,
+      "policy_vs_everyone_per_1000": 147.8,
+      "discount_share": 0.597323600973236,
+      "nudge_share": 0.0
+    },
+    {
+      "assumption": "nudge_uplift",
+      "value": 0.01,
+      "policy_vs_nobody_per_1000": 88.5,
+      "everyone_vs_nobody_per_1000": -132.2,
+      "policy_vs_everyone_per_1000": 220.6,
+      "discount_share": 0.5068937550689375,
+      "nudge_share": 0.4931062449310625
+    },
+    {
+      "assumption": "nudge_uplift",
+      "value": 0.02,
+      "policy_vs_nobody_per_1000": 224.8,
+      "everyone_vs_nobody_per_1000": -132.2,
+      "policy_vs_everyone_per_1000": 357.0,
+      "discount_share": 0.33698296836982966,
+      "nudge_share": 0.6630170316301703
+    },
+    {
+      "assumption": "nudge_uplift",
+      "value": 0.04,
+      "policy_vs_nobody_per_1000": 501.4,
+      "everyone_vs_nobody_per_1000": -132.2,
+      "policy_vs_everyone_per_1000": 633.5,
+      "discount_share": 0.17234387672343876,
+      "nudge_share": 0.8276561232765612
+    },
+    {
+      "assumption": "margin",
+      "value": 0.25,
+      "policy_vs_nobody_per_1000": 102.9,
+      "everyone_vs_nobody_per_1000": -685.7,
+      "policy_vs_everyone_per_1000": 788.6,
+      "discount_share": 0.0,
+      "nudge_share": 0.6699107866991079
+    },
+    {
+      "assumption": "margin",
+      "value": 0.3,
+      "policy_vs_nobody_per_1000": 137.3,
+      "everyone_vs_nobody_per_1000": -501.2,
+      "policy_vs_everyone_per_1000": 638.5,
+      "discount_share": 0.0,
+      "nudge_share": 0.7128953771289538
+    },
+    {
+      "assumption": "margin",
+      "value": 0.4,
+      "policy_vs_nobody_per_1000": 224.8,
+      "everyone_vs_nobody_per_1000": -132.2,
+      "policy_vs_everyone_per_1000": 357.0,
+      "discount_share": 0.33698296836982966,
+      "nudge_share": 0.6630170316301703
+    },
+    {
+      "assumption": "margin",
+      "value": 0.5,
+      "policy_vs_nobody_per_1000": 374.8,
+      "everyone_vs_nobody_per_1000": 236.9,
+      "policy_vs_everyone_per_1000": 137.9,
+      "discount_share": 0.7088402270884022,
+      "nudge_share": 0.2911597729115977
+    },
+    {
+      "assumption": "avg_order_value",
+      "value": 40.0,
+      "policy_vs_nobody_per_1000": 77.6,
+      "everyone_vs_nobody_per_1000": -66.1,
+      "policy_vs_everyone_per_1000": 143.7,
+      "discount_share": 0.4626926196269262,
+      "nudge_share": 0.5373073803730738
+    },
+    {
+      "assumption": "avg_order_value",
+      "value": 80.0,
+      "policy_vs_nobody_per_1000": 224.8,
+      "everyone_vs_nobody_per_1000": -132.2,
+      "policy_vs_everyone_per_1000": 357.0,
+      "discount_share": 0.33698296836982966,
+      "nudge_share": 0.6630170316301703
+    },
+    {
+      "assumption": "avg_order_value",
+      "value": 120.0,
+      "policy_vs_nobody_per_1000": 377.7,
+      "everyone_vs_nobody_per_1000": -198.3,
+      "policy_vs_everyone_per_1000": 576.0,
+      "discount_share": 0.26966747769667476,
+      "nudge_share": 0.7303325223033252
+    },
+    {
+      "assumption": "nudge_cost",
+      "value": 0.0,
+      "policy_vs_nobody_per_1000": 295.2,
+      "everyone_vs_nobody_per_1000": -132.2,
+      "policy_vs_everyone_per_1000": 427.4,
+      "discount_share": 0.0,
+      "nudge_share": 1.0
+    },
+    {
+      "assumption": "nudge_cost",
+      "value": 0.1,
+      "policy_vs_nobody_per_1000": 224.8,
+      "everyone_vs_nobody_per_1000": -132.2,
+      "policy_vs_everyone_per_1000": 357.0,
+      "discount_share": 0.33698296836982966,
+      "nudge_share": 0.6630170316301703
+    },
+    {
+      "assumption": "nudge_cost",
+      "value": 0.25,
+      "policy_vs_nobody_per_1000": 138.3,
+      "everyone_vs_nobody_per_1000": -132.2,
+      "policy_vs_everyone_per_1000": 270.5,
+      "discount_share": 0.51338199513382,
+      "nudge_share": 0.48661800486618007
+    },
+    {
+      "assumption": "nudge_cost",
+      "value": 0.5,
+      "policy_vs_nobody_per_1000": 33.2,
+      "everyone_vs_nobody_per_1000": -132.2,
+      "policy_vs_everyone_per_1000": 165.4,
+      "discount_share": 0.597323600973236,
+      "nudge_share": 0.19708029197080293
+    }
+  ]
+}
