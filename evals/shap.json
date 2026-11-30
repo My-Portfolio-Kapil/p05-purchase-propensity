@@ -1,0 +1,40 @@
+{
+  "shipped": {
+    "ExitRates": 0.6372,
+    "Month": 0.3192,
+    "ProductRelated_Duration": 0.3129,
+    "TrafficType": 0.1756,
+    "Administrative_Duration": 0.1145,
+    "BounceRates": 0.0969,
+    "Administrative": 0.0782,
+    "OperatingSystems": 0.0678,
+    "ProductRelated": 0.0612,
+    "VisitorType": 0.0461,
+    "Browser": 0.0271,
+    "Informational_Duration": 0.0269,
+    "SpecialDay": 0.0231,
+    "Region": 0.0127,
+    "Weekend": 0.0116,
+    "Informational": 0.0069
+  },
+  "with_page_values": {
+    "PageValues": 1.3363,
+    "Month": 0.6896,
+    "ExitRates": 0.2092,
+    "TrafficType": 0.172,
+    "ProductRelated_Duration": 0.0908,
+    "ProductRelated": 0.0813,
+    "BounceRates": 0.0774,
+    "Administrative_Duration": 0.0769,
+    "Administrative": 0.0693,
+    "VisitorType": 0.0584,
+    "Informational": 0.0325,
+    "Region": 0.0193,
+    "Informational_Duration": 0.0162,
+    "OperatingSystems": 0.0148,
+    "Browser": 0.0147,
+    "Weekend": 0.0141,
+    "SpecialDay": 0.0121
+  },
+  "page_values_share_of_leaky_importance": 0.44770235844623246
+}
