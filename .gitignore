@@ -6,3 +6,6 @@ __pycache__/
 node_modules/
 data/raw/
 *.ipynb_checkpoints
+data/
+models/*.tmp
+.pytest_cache/
