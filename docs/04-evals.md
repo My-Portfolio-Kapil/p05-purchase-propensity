@@ -47,10 +47,17 @@ Only 15.5% of sessions buy. **Always saying "no purchase" is 84.5% accurate** wh
 ### Against the targets
 | Target | Result |
 |---|---|
-| ROC-AUC ≥ 0.85 | ❌ **0.772** for the honest model. ✅ 0.930 with `PageValues`, but that number isn't achievable during a session (below) |
+| ROC-AUC ≥ 0.85 | ❌ **Missed: 0.772** for the shipped (honest) model. The leaky model reaches 0.930, but that number isn't achievable during a session (below) |
 | Explanation per prediction | ✅ Top 3 SHAP reasons in plain words for every session |
 | € impact vs. "discount everyone" | ✅ +€357 per 1,000 sessions under the default assumptions, with sensitivity |
 | €0 | ✅ |
+
+### The 0.85 target was missed, and stays at 0.85
+**Decision (2026-11-30): ship the honest model at 0.772 ROC-AUC.**
+- **Why it was missed:** the target was set in the problem statement (P5-01) *before* the leakage check. At that point we didn't know that the strongest feature, `PageValues`, partly records the purchase itself. Without it, no model or feature tried on validation got close to 0.85.
+- **Upper bound:** 0.930 with `PageValues`. That shows what the data can score, not what a product predicting *during* a session can deliver.
+- **The target is not lowered after the fact.** Moving it to fit the result would hide the miss. It stays at 0.85, and the result is reported as a miss.
+- **v2 fix:** page values computed only from *past* sessions (e.g. the previous month's Google Analytics page values), averaged over the pages a session has seen *so far*. That keeps most of the signal without leaking the current session's purchase. It needs page-level click paths, which this dataset doesn't have.
 
 ## Leakage check (P5-05)
 **Finding: `PageValues` mostly measures the purchase itself, so the honest model is 0.16 ROC-AUC worse, and misses the target.**
@@ -62,7 +69,7 @@ Only 15.5% of sessions buy. **Always saying "no purchase" is 84.5% accurate** wh
   - In the leaky LightGBM, `PageValues` accounts for 45% of total SHAP importance, twice the next feature ([shap_importance.png](figures/shap_importance.png)).
 - **For the product:** the action has to happen *before* checkout. A session whose `PageValues` is high has usually already reached the pages that precede payment, so the decision is mostly made. A discount shown then is margin given to a buyer.
 
-**Decision: ship LightGBM without `PageValues`** ([ADR-002](decisions/ADR-002-pagevalues-leakage.md)). The 0.930 model is kept only as an upper bound. A production version could get some of the signal back with page values computed from *past* sessions for the pages seen *so far*. This dataset only has whole-session totals, so we can't build that.
+**Decision: ship LightGBM without `PageValues`** ([ADR-002](decisions/ADR-002-pagevalues-leakage.md)). The 0.930 model is kept only as an upper bound. The v2 fix is page values from past sessions only, for the pages seen so far ([above](#the-085-target-was-missed-and-stays-at-085)).
 
 ## Explanations (P5-06)
 - SHAP values come from LightGBM's own TreeSHAP (`pred_contrib=True`). They match the `shap` package exactly and add up to the predicted probability (tested).
@@ -117,5 +124,5 @@ See [policy_sensitivity.png](figures/policy_sensitivity.png).
 ## Results log
 | Date | Model / version | Score | Notes |
 |---|---|---|---|
-| 2026-11-30 | Baselines, logistic regression, LightGBM, with and without PageValues | Best: LightGBM 0.930 with, 0.772 without | PageValues leaks the outcome; shipped without it ([ADR-001](decisions/ADR-001-model-choice.md), [ADR-002](decisions/ADR-002-pagevalues-leakage.md)). 0.85 target missed by the honest model |
+| 2026-11-30 | Baselines, logistic regression, LightGBM, with and without PageValues | Best: LightGBM 0.930 with, 0.772 without | PageValues leaks the outcome; shipped without it ([ADR-001](decisions/ADR-001-model-choice.md), [ADR-002](decisions/ADR-002-pagevalues-leakage.md)). 0.85 target missed by the honest model; decision 2026-11-30: ship it at 0.772, target unchanged |
 | 2026-11-30 | Action policy on the shipped model, default assumptions | +€554 vs. discount nobody, +€880 vs. discount everyone on 2,466 test sessions | Illustrative assumptions; nudge uplift is the biggest lever ([ADR-003](decisions/ADR-003-action-policy.md)) |
