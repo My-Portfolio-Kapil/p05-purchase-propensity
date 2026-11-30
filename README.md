@@ -2,7 +2,17 @@
 
 > For growth PMs at e-commerce shops: predict whether a session will end in a purchase, explain why, and recommend doing nothing, showing a nudge or offering a discount, with the € impact of that policy vs. "discount everyone".
 
-**Live demo:** coming soon (Streamlit Community Cloud) · **PM:** Kapil Babel · **Sprint 5** · **Cost:** €0
+**Live demo:** [p05-purchase-propensity.streamlit.app](https://p05-purchase-propensity.streamlit.app) · **PM:** Kapil Babel · **Sprint 5** · **Cost:** €0
+
+## Screenshots
+**Score a session:** purchase probability, top 3 reasons in plain words and the recommended action.
+![Score a session](docs/demo1.png)
+
+**Model comparison:** baselines, leaky and honest models side by side, with calibration and SHAP importance.
+![Model comparison](docs/demo2.png)
+
+**€ simulation:** editable assumptions, policy bands and the € impact vs. discounting everyone or nobody.
+![€ simulation](docs/demo3.png)
 
 ## The problem
 Discounts and nudges are usually shown to everyone. That wastes margin on people who would have bought anyway, and treats undecided visitors (the ones an offer could tip) like everyone else. Nobody can say what "discount everyone" actually costs compared with a targeted policy. ([problem statement](docs/01-problem.md))
